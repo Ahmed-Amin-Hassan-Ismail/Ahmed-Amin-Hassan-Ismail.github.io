@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ahmed Amin Hassan — Senior Software Engineer</title>
+<meta name="description" content="Ahmed Amin Hassan — Senior Software Engineer. iOS, Swift, SwiftUI, and AI / LLM evaluation. Six years building production apps and training large language models." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#0c1226;          /* deep navy, hero + footer */
+    --ink-2:#121a33;        /* raised navy surface */
+    --paper:#f6f7f9;        /* light section base */
+    --paper-2:#ffffff;      /* card surface */
+    --text:#16181d;         /* primary text on light */
+    --text-soft:#565b66;    /* secondary text on light */
+    --on-ink:#e8ebf2;       /* primary text on ink */
+    --on-ink-soft:#9aa3bd;  /* secondary text on ink */
+    --accent:#ff7a59;       /* warm coral, single accent */
+    --accent-deep:#e85f3c;
+    --line:#e4e7ec;         /* hairline on light */
+    --line-ink:#26304f;     /* hairline on ink */
+    --maxw:1080px;
+    --r:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--text);
+    font-family:"IBM Plex Sans",system-ui,sans-serif;
+    font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+  /* ---- mono eyebrow label ---- */
+  .eyebrow{
+    font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.04em;
+    color:var(--accent-deep);font-weight:500;margin:0 0 18px;display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"//";opacity:.55;font-weight:500}
+  .on-ink .eyebrow{color:var(--accent)}
+
+  h2{
+    font-family:"Space Grotesk",sans-serif;font-weight:600;
+    font-size:clamp(26px,3.4vw,36px);line-height:1.1;letter-spacing:-.02em;margin:0 0 28px;
+  }
+
+  /* ================= HERO ================= */
+  .hero{
+    background:
+      radial-gradient(1100px 460px at 78% -8%, rgba(255,122,89,.16), transparent 60%),
+      radial-gradient(800px 520px at 8% 110%, rgba(80,120,255,.14), transparent 55%),
+      var(--ink);
+    color:var(--on-ink);position:relative;overflow:hidden;
+    border-bottom:1px solid var(--line-ink);
+  }
+  .hero::after{ /* faint engineering grid */
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:linear-gradient(var(--line-ink) 1px,transparent 1px),linear-gradient(90deg,var(--line-ink) 1px,transparent 1px);
+    background-size:64px 64px;-webkit-mask-image:radial-gradient(900px 520px at 70% 10%,#000,transparent 75%);
+            mask-image:radial-gradient(900px 520px at 70% 10%,#000,transparent 75%);
+  }
+  .nav{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+  .brand{font-family:"Space Grotesk",sans-serif;font-weight:600;letter-spacing:-.01em;font-size:17px}
+  .brand b{color:var(--accent)}
+  .nav-links{display:flex;gap:26px;font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--on-ink-soft)}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--on-ink)}
+  @media(max-width:680px){.nav-links{display:none}}
+
+  .hero-inner{position:relative;z-index:2;padding:64px 0 88px}
+  .status{
+    font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--on-ink-soft);
+    display:inline-flex;align-items:center;gap:10px;margin-bottom:26px;
+    border:1px solid var(--line-ink);border-radius:999px;padding:7px 14px;background:rgba(255,255,255,.02);
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,122,89,.18)}
+  .hero h1{
+    font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:-.035em;
+    font-size:clamp(42px,7.4vw,82px);line-height:.98;margin:0 0 22px;
+  }
+  .hero h1 .line2{display:block;color:var(--on-ink-soft);font-weight:500}
+  .hero .lede{max-width:620px;color:var(--on-ink-soft);font-size:clamp(17px,2.1vw,20px);margin:0 0 14px}
+  .typed{font-family:"IBM Plex Mono",monospace;color:var(--on-ink);font-size:15px;margin:18px 0 36px;min-height:1.4em}
+  .cursor{display:inline-block;width:9px;height:1.05em;background:var(--accent);margin-left:3px;transform:translateY(2px);animation:blink 1.05s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px}
+  .btn{
+    font-family:"IBM Plex Sans",sans-serif;font-weight:500;font-size:15px;
+    padding:13px 22px;border-radius:999px;transition:transform .15s ease,background .2s,border-color .2s;
+    display:inline-flex;align-items:center;gap:9px;border:1px solid transparent;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--accent);color:#1a0d08;font-weight:600}
+  .btn-primary:hover{background:#ff8c70}
+  .btn-ghost{border-color:var(--line-ink);color:var(--on-ink)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* ================= SECTIONS ================= */
+  section{padding:84px 0}
+  .about p{max-width:760px;font-size:clamp(18px,2.3vw,22px);line-height:1.55;color:var(--text)}
+  .about strong{font-weight:600}
+  .about .accent{color:var(--accent-deep);font-weight:600}
+
+  /* skills */
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:720px){.skills-grid{grid-template-columns:1fr}}
+  .skill-card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 18px;transition:border-color .2s,transform .2s}
+  .skill-card:hover{border-color:#cfd5dd;transform:translateY(-2px)}
+  .skill-card h3{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.03em;color:var(--text-soft);font-weight:500;margin:0 0 14px;text-transform:lowercase}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:13.5px;font-family:"IBM Plex Sans",sans-serif;background:#eef1f4;color:#39414d;border-radius:7px;padding:5px 10px;line-height:1.2}
+  .skill-card:hover .tag{background:#e9edf2}
+
+  /* experience timeline */
+  .xp{position:relative;border-left:2px solid var(--line);margin-left:6px}
+  .xp-item{position:relative;padding:0 0 40px 30px}
+  .xp-item:last-child{padding-bottom:0}
+  .xp-item::before{content:"";position:absolute;left:-9px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+  .xp-item.now::before{background:var(--accent);box-shadow:0 0 0 5px rgba(255,122,89,.16)}
+  .xp-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;align-items:baseline}
+  .xp-role{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:19px;letter-spacing:-.01em}
+  .xp-when{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--text-soft)}
+  .xp-co{color:var(--accent-deep);font-weight:500;font-size:15px;margin:2px 0 12px;font-family:"IBM Plex Mono",monospace}
+  .xp-item ul{margin:0;padding-left:18px;color:var(--text-soft)}
+  .xp-item li{margin-bottom:7px}
+  .xp-item li::marker{color:#b9c0ca}
+
+  /* projects */
+  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media(max-width:720px){.proj-grid{grid-template-columns:1fr}}
+  .proj{
+    background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r);padding:24px;
+    display:flex;flex-direction:column;transition:transform .2s,border-color .2s,box-shadow .2s;position:relative;
+  }
+  .proj:hover{transform:translateY(-4px);border-color:#cfd5dd;box-shadow:0 14px 34px -22px rgba(12,18,38,.4)}
+  .proj-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+  .proj h3{font-family:"Space Grotesk",sans-serif;font-size:19px;font-weight:600;margin:0;letter-spacing:-.01em}
+  .proj .kind{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent-deep)}
+  .proj p{margin:0 0 18px;color:var(--text-soft);font-size:15.5px;flex:1}
+  .proj .link{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--text);display:inline-flex;align-items:center;gap:7px;font-weight:500}
+  .proj .link .arrow{transition:transform .2s;color:var(--accent-deep)}
+  .proj:hover .link .arrow{transform:translate(3px,-3px)}
+
+  /* publications */
+  .pubs{display:flex;flex-direction:column;gap:2px}
+  .pub{display:flex;align-items:baseline;gap:16px;padding:18px 4px;border-bottom:1px solid var(--line);transition:padding-left .2s}
+  .pub:hover{padding-left:12px}
+  .pub:last-child{border-bottom:none}
+  .pub .idx{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--accent-deep)}
+  .pub .meta{flex:1}
+  .pub h3{font-family:"Space Grotesk",sans-serif;font-size:18px;font-weight:600;margin:0 0 2px}
+  .pub p{margin:0;color:var(--text-soft);font-size:15px}
+  .pub .read{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--text-soft)}
+
+  /* ================= CONTACT / FOOTER ================= */
+  .contact{background:var(--ink);color:var(--on-ink);padding:92px 0 40px;position:relative;overflow:hidden}
+  .contact::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;
+    background-image:linear-gradient(var(--line-ink) 1px,transparent 1px),linear-gradient(90deg,var(--line-ink) 1px,transparent 1px);
+    background-size:64px 64px;-webkit-mask-image:radial-gradient(700px 380px at 30% 0%,#000,transparent 75%);mask-image:radial-gradient(700px 380px at 30% 0%,#000,transparent 75%)}
+  .contact .inner{position:relative;z-index:2}
+  .contact h2{font-size:clamp(30px,5vw,52px);margin-bottom:18px}
+  .contact .lede{color:var(--on-ink-soft);max-width:520px;margin:0 0 34px}
+  .links{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:64px}
+  .link-chip{border:1px solid var(--line-ink);border-radius:var(--r);padding:16px 20px;display:flex;flex-direction:column;gap:3px;min-width:190px;transition:border-color .2s,transform .2s,background .2s}
+  .link-chip:hover{border-color:var(--accent);transform:translateY(-3px);background:rgba(255,122,89,.05)}
+  .link-chip .k{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--on-ink-soft)}
+  .link-chip .v{font-weight:500;font-size:15.5px}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:26px;border-top:1px solid var(--line-ink);font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--on-ink-soft)}
+
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero on-ink">
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand">Ahmed<b>.</b>Amin</div>
+      <div class="nav-links">
+        <a href="#about">about</a>
+        <a href="#skills">skills</a>
+        <a href="#experience">experience</a>
+        <a href="#projects">projects</a>
+        <a href="#contact">contact</a>
+      </div>
+    </nav>
+
+    <div class="hero-inner">
+      <div class="status"><span class="dot"></span> Open to senior engineering roles · Cairo / Remote</div>
+      <h1>Ahmed Amin Hassan<span class="line2">builds iOS apps &amp; trains LLMs.</span></h1>
+      <p class="lede">Senior Software Engineer with six years across mobile and AI. I ship production iOS apps in Swift and SwiftUI, and I train and evaluate large language models for major technology clients.</p>
+      <div class="typed"><span id="typed"></span><span class="cursor"></span></div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="./Ahmed_Amin_Hassan_CV.pdf" download>Download CV</a>
+        <a class="btn btn-ghost" href="mailto:ahmedAminHassanIsmail@gmail.com">Email me</a>
+        <a class="btn btn-ghost" href="https://github.com/Ahmed-Amin-Hassan-Ismail" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ===================== ABOUT ===================== -->
+  <section id="about" class="about">
+    <div class="wrap reveal">
+      <p class="eyebrow">about</p>
+      <p>I work across the whole stack of a feature: <strong>Swift, SwiftUI, and UIKit</strong> on the surface, <strong>Python and C++</strong> behind a model. At <span class="accent">Turing</span> I run LLM evaluation and reinforcement learning from human feedback for clients including Apple, Tencent, and Alibaba. Before that, and still today at <span class="accent">QOAD</span>, I lead iOS architecture for apps used across the Middle East. I care about clean architecture, honest performance numbers, and bringing the engineers around me along with me.</p>
+    </div>
+  </section>
+
+  <!-- ===================== SKILLS ===================== -->
+  <section id="skills" style="padding-top:24px">
+    <div class="wrap reveal">
+      <p class="eyebrow">skills</p>
+      <h2>What I work with</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>languages</h3>
+          <div class="tags"><span class="tag">Swift</span><span class="tag">Python</span><span class="tag">C++</span><span class="tag">JavaScript</span><span class="tag">Bash</span></div>
+        </div>
+        <div class="skill-card">
+          <h3>ios &amp; mobile</h3>
+          <div class="tags"><span class="tag">SwiftUI</span><span class="tag">UIKit</span><span class="tag">Combine</span><span class="tag">Swift Concurrency</span><span class="tag">GCD</span><span class="tag">Core Data</span><span class="tag">Core Location</span><span class="tag">MapKit</span><span class="tag">RxSwift</span><span class="tag">WebRTC</span></div>
+        </div>
+        <div class="skill-card">
+          <h3>ai / llm</h3>
+          <div class="tags"><span class="tag">RLHF</span><span class="tag">Supervised fine-tuning</span><span class="tag">Prompt engineering</span><span class="tag">Model evaluation</span><span class="tag">Tool schemas</span><span class="tag">Eval pipelines</span><span class="tag">SWE-Bench</span></div>
+        </div>
+        <div class="skill-card">
+          <h3>architecture</h3>
+          <div class="tags"><span class="tag">MVVM</span><span class="tag">VIPER</span><span class="tag">MVC</span><span class="tag">Redux</span><span class="tag">Clean Architecture</span><span class="tag">Dependency Injection</span><span class="tag">SOLID</span></div>
+        </div>
+        <div class="skill-card">
+          <h3>frontend &amp; ui</h3>
+          <div class="tags"><span class="tag">Declarative UI</span><span class="tag">State management</span><span class="tag">Responsive layout</span><span class="tag">REST APIs</span><span class="tag">JSON</span></div>
+        </div>
+        <div class="skill-card">
+          <h3>tooling &amp; cloud</h3>
+          <div class="tags"><span class="tag">Git / GitFlow</span><span class="tag">Firebase</span><span class="tag">AWS Amplify</span><span class="tag">Jenkins</span><span class="tag">Docker</span><span class="tag">DataDog</span><span class="tag">CI/CD</span><span class="tag">TDD</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EXPERIENCE ===================== -->
+  <section id="experience">
+    <div class="wrap reveal">
+      <p class="eyebrow">experience</p>
+      <h2>Where I have worked</h2>
+      <div class="xp">
+        <div class="xp-item now">
+          <div class="xp-head"><span class="xp-role">Senior Software Engineer / LLM Trainer</span><span class="xp-when">2024 — Present</span></div>
+          <div class="xp-co">Turing · Remote</div>
+          <ul>
+            <li>Build and evaluate enterprise-scale LLM agent workflows for clients including Apple, Tencent, Alibaba, and Falcon.</li>
+            <li>Apply RLHF and supervised fine-tuning, raising evaluation benchmark scores by over 20%.</li>
+            <li>Lead AI quality governance and prompt calibration across engineering pods, cutting rework cycles by 30%.</li>
+          </ul>
+        </div>
+        <div class="xp-item now">
+          <div class="xp-head"><span class="xp-role">Senior iOS Engineer</span><span class="xp-when">2022 — Present</span></div>
+          <div class="xp-co">QOAD · Cairo, Egypt</div>
+          <ul>
+            <li>Lead architecture of production iOS apps (Yelo, iFIX KSA, WEEM, Comfy) using MVVM.</li>
+            <li>Rebuilt core interfaces, cutting onboarding time by 30% and lifting App Store ratings.</li>
+            <li>Added booking, loyalty, and location features that raised user engagement by 25%.</li>
+          </ul>
+        </div>
+        <div class="xp-item">
+          <div class="xp-head"><span class="xp-role">Senior iOS Engineer (Part-Time)</span><span class="xp-when">2024</span></div>
+          <div class="xp-co">Chefaa · Cairo, Egypt</div>
+          <ul>
+            <li>Enhanced a telemedicine and pharmacy-delivery platform built with MVVM and RxSwift.</li>
+            <li>Added real-time location tracking and cut crash rates by 15% through refactoring.</li>
+          </ul>
+        </div>
+        <div class="xp-item">
+          <div class="xp-head"><span class="xp-role">iOS Developer</span><span class="xp-when">2021</span></div>
+          <div class="xp-co">Zimozi Solution · India (Remote)</div>
+          <ul>
+            <li>Built live tracking with Core Location and a WebRTC streaming module in Swift and UIKit.</li>
+            <li>Delivered core features for Kilks (mileage) and Krone (e-commerce).</li>
+          </ul>
+        </div>
+        <div class="xp-item">
+          <div class="xp-head"><span class="xp-role">iOS Developer (Freelance)</span><span class="xp-when">2020</span></div>
+          <div class="xp-co">Self-employed · Cairo, Egypt</div>
+          <ul>
+            <li>Built custom iOS apps for clients, from requirements gathering through App Store release.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROJECTS ===================== -->
+  <section id="projects">
+    <div class="wrap reveal">
+      <p class="eyebrow">projects</p>
+      <h2>Open-source work</h2>
+      <div class="proj-grid">
+        <a class="proj" href="https://github.com/Ahmed-Amin-Hassan-Ismail/SwiftUI_Cryptocurrency" target="_blank" rel="noopener">
+          <div class="proj-top"><h3>CryptoTracker</h3><span class="kind">SwiftUI</span></div>
+          <p>Cryptocurrency price tracker built on MVVM and Combine, with Core Data persistence, dependency injection, custom animations, and concurrency via GCD.</p>
+          <span class="link">View repository <span class="arrow">↗</span></span>
+        </a>
+        <a class="proj" href="https://github.com/Ahmed-Amin-Hassan-Ismail/SwiftUI_Messenger" target="_blank" rel="noopener">
+          <div class="proj-top"><h3>Messenger</h3><span class="kind">SwiftUI</span></div>
+          <p>Real-time chat app backed by Firebase, with authentication and an MVVM + Combine architecture.</p>
+          <span class="link">View repository <span class="arrow">↗</span></span>
+        </a>
+        <a class="proj" href="https://github.com/Ahmed-Amin-Hassan-Ismail/ExpenseTracker" target="_blank" rel="noopener">
+          <div class="proj-top"><h3>ExpenseTracker</h3><span class="kind">SwiftUI</span></div>
+          <p>Personal finance tracker with a chat-style interface, built with SwiftUI and Combine.</p>
+          <span class="link">View repository <span class="arrow">↗</span></span>
+        </a>
+        <a class="proj" href="https://github.com/Ahmed-Amin-Hassan-Ismail/SwiftUIAvocadoRecipes" target="_blank" rel="noopener">
+          <div class="proj-top"><h3>Avocado Recipes</h3><span class="kind">SwiftUI</span></div>
+          <p>A study in custom explicit animations and non-symmetric view transitions in SwiftUI.</p>
+          <span class="link">View repository <span class="arrow">↗</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PUBLICATIONS ===================== -->
+  <section id="writing" style="padding-top:24px">
+    <div class="wrap reveal">
+      <p class="eyebrow">writing</p>
+      <h2>On Medium</h2>
+      <div class="pubs">
+        <a class="pub" href="https://ahmedaminhassanismail.medium.com" target="_blank" rel="noopener">
+          <span class="idx">01</span>
+          <span class="meta"><h3>The Delegation Pattern in iOS</h3><p>Designing the delegate pattern and knowing when to reach for it.</p></span>
+          <span class="read">read ↗</span>
+        </a>
+        <a class="pub" href="https://ahmedaminhassanismail.medium.com" target="_blank" rel="noopener">
+          <span class="idx">02</span>
+          <span class="meta"><h3>MVC Architecture in iOS</h3><p>How MVC is structured and how the controller mediates between model and view.</p></span>
+          <span class="read">read ↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== CONTACT ===================== -->
+<footer id="contact" class="contact on-ink">
+  <div class="wrap inner">
+    <p class="eyebrow">contact</p>
+    <h2>Let's build something.</h2>
+    <p class="lede">I'm open to senior software, iOS, and AI evaluation roles. The fastest way to reach me is email.</p>
+    <div class="links">
+      <a class="link-chip" href="mailto:ahmedAminHassanIsmail@gmail.com"><span class="k">email</span><span class="v">ahmedAminHassanIsmail@gmail.com</span></a>
+      <a class="link-chip" href="https://www.linkedin.com/in/ahmed-amin-hassan-6aa619212/" target="_blank" rel="noopener"><span class="k">linkedin</span><span class="v">ahmed-amin-hassan</span></a>
+      <a class="link-chip" href="https://github.com/Ahmed-Amin-Hassan-Ismail" target="_blank" rel="noopener"><span class="k">github</span><span class="v">Ahmed-Amin-Hassan-Ismail</span></a>
+      <a class="link-chip" href="https://ahmedaminhassanismail.medium.com" target="_blank" rel="noopener"><span class="k">medium</span><span class="v">@ahmedaminhassanismail</span></a>
+    </div>
+    <div class="foot">
+      <span>© <span id="year"></span> Ahmed Amin Hassan</span>
+      <span>Cairo, Egypt · built from scratch</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // typed status line
+  (function(){
+    var el = document.getElementById("typed");
+    if(!el) return;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var lines = ["swift · swiftui · uikit","python · c++ · rlhf","mvvm · viper · clean architecture","6 years shipping & evaluating"];
+    if(reduce){ el.textContent = lines[0]; return; }
+    var li=0, ci=0, deleting=false;
+    function tick(){
+      var full = lines[li];
+      if(!deleting){
+        el.textContent = full.slice(0, ++ci);
+        if(ci===full.length){ deleting=true; return setTimeout(tick, 1600); }
+      } else {
+        el.textContent = full.slice(0, --ci);
+        if(ci===0){ deleting=false; li=(li+1)%lines.length; }
+      }
+      setTimeout(tick, deleting?40:70);
+    }
+    tick();
+  })();
+
+  // scroll reveal
+  (function(){
+    var els = document.querySelectorAll(".reveal");
+    if(!("IntersectionObserver" in window)){ els.forEach(function(e){e.classList.add("in")}); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+    },{threshold:.12});
+    els.forEach(function(e){ io.observe(e); });
+  })();
+</script>
+</body>
+</html>
